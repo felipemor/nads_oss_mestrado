@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fastapi-anomaly
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: fastapi-anomaly }
+  template:
+    metadata:
+      labels: { app: fastapi-anomaly }
+    spec:
+      containers:
+        - name: app
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: "{{ .Values.image.pullPolicy }}"
+          ports: [{ containerPort: 8080 }]
+          env:
+            - name: MODEL_PATH
+              value: "{{ .Values.env.MODEL_PATH }}"
+          readinessProbe:
+            httpGet: { path: /docs, port: 8080 }
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: { path: /docs, port: 8080 }
+            initialDelaySeconds: 10
+            periodSeconds: 20

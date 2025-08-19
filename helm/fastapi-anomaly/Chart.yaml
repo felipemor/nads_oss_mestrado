@@ -1,0 +1,6 @@
+apiVersion: v2
+name: fastapi-anomaly
+description: NADS FastAPI inference service (OSS)
+type: application
+version: 0.1.0
+appVersion: "0.1.0"

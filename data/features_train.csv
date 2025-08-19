@@ -1,0 +1,4 @@
+bytes_sum,packets_sum,flows_count,bps,pps,syn_count,rst_ratio,fin_ratio,qps,nxdomain_ratio,dns_entropy,sni_len,asn_distance,geo_changed,is_internal,hour_of_day,day_of_week
+10000,120,5,80000,9,1,0.02,0.1,5,0.0,3.1,20,1,0,1,14,2
+12000,130,5,85000,10,1,0.02,0.1,4,0.0,3.0,22,1,0,1,14,2
+2000000,9000,100,16000000,500,50,0.5,0.6,80,0.8,4.5,60,5,1,0,3,6
